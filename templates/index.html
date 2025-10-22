@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>K.PARKING Admin</title></head>
+<body>
+<h1>K.PARKING — Admin</h1>
+<p>List of parkings (active / expired)</p>
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr><th>Plate</th><th>Phone</th><th>Amount</th><th>Expiry (UTC)</th><th>Status</th></tr>
+  {% for p in parkings %}
+  <tr>
+    <td>{{ p.plate }}</td>
+    <td>{{ p.phone }}</td>
+    <td>{{ p.amount }}</td>
+    <td>{{ p.expiry }}</td>
+    <td>{{ p.status }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<hr>
+<h3>Test USSD / MPESA</h3>
+<p>Use curl or Postman to hit /ussd and /mpesa/stkpush endpoints.</p>
+</body>
+</html>

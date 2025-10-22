@@ -1,0 +1,16 @@
+Example USSD flow (simulate with HTTP requests):
+
+1) Get menu
+curl -X POST http://localhost:5000/ussd -H "Content-Type: application/json" -d '{"action":"menu","phone":"+2547..."}'
+
+2) Make a parking reservation (1 hour)
+curl -X POST http://localhost:5000/ussd -H "Content-Type: application/json" -d '{"action":"park","phone":"+2547...","plate":"KBA123A","hours":1}'
+
+3) Simulate MPESA payment (STK push result)
+curl -X POST http://localhost:5000/mpesa/stkpush -H "Content-Type: application/json" -d '{"plate":"KBA123A","phone":"+2547...","amount":50}'
+
+4) Officer manual check
+curl 'http://localhost:5000/officer/check?plate=KBA123A'
+
+5) Expiry maintenance run
+curl -X POST http://localhost:5000/maintenance/expire
